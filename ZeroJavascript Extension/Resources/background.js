@@ -126,7 +126,7 @@ async function handleMessage(msg) {
             const allowlist = await getAllowlist();
             if (msg.allowed) {
                 allowlist[host] = allowlist[host] || {
-                    firstPartyOnly: false,
+                    firstPartyOnly: true,
                     addedAt: Date.now()
                 };
             } else {

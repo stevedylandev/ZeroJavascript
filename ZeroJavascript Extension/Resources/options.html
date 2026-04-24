@@ -23,21 +23,26 @@
             <p class="error" id="add-error"></p>
         </section>
 
-        <section class="list">
-            <div class="list-header">
-                <span class="col-host">Site</span>
-                <span class="col-fp">First-party only</span>
-                <span class="col-action"></span>
-            </div>
-            <ul id="host-list"></ul>
-            <p class="empty" id="empty" hidden>No sites allowlisted yet.</p>
-        </section>
-
         <section class="io">
             <button id="export-btn">Export JSON</button>
             <button id="import-btn">Import JSON</button>
             <button id="clear-btn" class="danger">Clear all</button>
             <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </section>
+
+        <section class="search">
+            <input type="text" id="search-input" placeholder="Search sites" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        </section>
+
+        <section class="list">
+            <div class="list-header">
+                <span class="col-host">Site</span>
+                <span class="col-fp">Allow third-party</span>
+                <span class="col-action"></span>
+            </div>
+            <ul id="host-list"></ul>
+            <p class="empty" id="empty" hidden>No sites allowlisted yet.</p>
+            <p class="empty" id="no-match" hidden>No matches.</p>
         </section>
     </main>
 </body>

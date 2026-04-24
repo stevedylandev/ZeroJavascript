@@ -60,7 +60,8 @@ section {
     gap: 10px;
 }
 
-.add input {
+.add input,
+.search input {
     flex: 1;
     min-width: 0;
     padding: 12px 14px;
@@ -72,7 +73,10 @@ section {
     font-size: 16px; /* prevent iOS zoom on focus */
 }
 
-.add input:focus {
+.search input { width: 100%; }
+
+.add input:focus,
+.search input:focus {
     outline: none;
     border-color: var(--accent);
 }

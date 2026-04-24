@@ -1,5 +1,7 @@
 const listEl = document.getElementById("host-list");
 const emptyEl = document.getElementById("empty");
+const noMatchEl = document.getElementById("no-match");
+const searchInput = document.getElementById("search-input");
 const addForm = document.getElementById("add-form");
 const addInput = document.getElementById("add-input");
 const addError = document.getElementById("add-error");
@@ -35,10 +37,16 @@ async function replaceAllowlist(allowlist) {
     await browser.runtime.sendMessage({ type: "replaceAllowlist", allowlist });
 }
 
+let currentAllowlist = {};
+
 function render(allowlist) {
+    currentAllowlist = allowlist;
     listEl.innerHTML = "";
-    const hosts = Object.keys(allowlist).sort();
-    emptyEl.hidden = hosts.length > 0;
+    const all = Object.keys(allowlist).sort();
+    const q = searchInput.value.trim().toLowerCase();
+    const hosts = q ? all.filter(h => h.includes(q)) : all;
+    emptyEl.hidden = all.length > 0;
+    noMatchEl.hidden = !(all.length > 0 && hosts.length === 0);
 
     for (const host of hosts) {
         const entry = allowlist[host];
@@ -52,12 +60,12 @@ function render(allowlist) {
         fpCell.className = "fp-cell";
         const fpLabel = document.createElement("span");
         fpLabel.className = "fp-label";
-        fpLabel.textContent = "First-party only";
+        fpLabel.textContent = "Allow third-party";
         const fp = document.createElement("input");
         fp.type = "checkbox";
-        fp.checked = !!entry.firstPartyOnly;
+        fp.checked = !entry.firstPartyOnly;
         fp.addEventListener("change", async () => {
-            await setFirstPartyOnly(host, fp.checked);
+            await setFirstPartyOnly(host, !fp.checked);
         });
         fpCell.append(fpLabel, fp);
 
@@ -157,6 +165,8 @@ clearBtn.addEventListener("click", async () => {
     await replaceAllowlist({});
     await refresh();
 });
+
+searchInput.addEventListener("input", () => render(currentAllowlist));
 
 browser.storage.onChanged.addListener((changes, area) => {
     if (area === "local" && changes.allowlist) refresh();

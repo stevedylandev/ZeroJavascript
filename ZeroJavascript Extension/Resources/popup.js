@@ -1,7 +1,7 @@
 const hostEl = document.getElementById("host");
 const allowToggle = document.getElementById("allow-toggle");
-const fpRow = document.getElementById("fp-row");
-const fpToggle = document.getElementById("fp-toggle");
+const tpRow = document.getElementById("tp-row");
+const tpToggle = document.getElementById("tp-toggle");
 const hintEl = document.getElementById("hint");
 const optionsBtn = document.getElementById("options-btn");
 
@@ -34,19 +34,21 @@ async function init() {
     hostEl.textContent = host;
     const state = await browser.runtime.sendMessage({ type: "getState", host });
     const entry = state.entry;
-    allowToggle.checked = !!entry;
-    fpRow.hidden = !entry;
-    fpToggle.checked = !!entry?.firstPartyOnly;
-    updateHint(!!entry, !!entry?.firstPartyOnly);
+    const allowed = !!entry;
+    const thirdParty = allowed && !entry.firstPartyOnly;
+    allowToggle.checked = allowed;
+    tpRow.hidden = !allowed;
+    tpToggle.checked = thirdParty;
+    updateHint(allowed, thirdParty);
 }
 
-function updateHint(allowed, firstPartyOnly) {
+function updateHint(allowed, thirdParty) {
     if (!allowed) {
         hintEl.textContent = "JavaScript blocked on this site.";
-    } else if (firstPartyOnly) {
-        hintEl.textContent = "Only scripts from this domain run.";
-    } else {
+    } else if (thirdParty) {
         hintEl.textContent = "All scripts run on this site.";
+    } else {
+        hintEl.textContent = "Only scripts from this domain run.";
     }
 }
 
@@ -64,20 +66,21 @@ allowToggle.addEventListener("change", async () => {
         host: currentHost,
         allowed
     });
-    fpRow.hidden = !allowed;
-    if (!allowed) fpToggle.checked = false;
-    updateHint(allowed, fpToggle.checked);
+    tpRow.hidden = !allowed;
+    tpToggle.checked = false;
+    updateHint(allowed, false);
     await reloadTab();
 });
 
-fpToggle.addEventListener("change", async () => {
+tpToggle.addEventListener("change", async () => {
     if (!currentHost) return;
+    const thirdParty = tpToggle.checked;
     await browser.runtime.sendMessage({
         type: "setFirstPartyOnly",
         host: currentHost,
-        value: fpToggle.checked
+        value: !thirdParty
     });
-    updateHint(true, fpToggle.checked);
+    updateHint(true, thirdParty);
     await reloadTab();
 });
 
