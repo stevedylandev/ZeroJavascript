@@ -5,9 +5,12 @@
 }
 
 :root {
-    color-scheme: light dark;
-
     --spacing: 20px;
+}
+
+html, body {
+    background: #121113;
+    color: #fff;
 }
 
 html {
