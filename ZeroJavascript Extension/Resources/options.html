@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ZeroJavascript — Allowlist</title>
+    <link rel="stylesheet" href="options.css">
+    <script type="module" src="options.js"></script>
+</head>
+<body>
+    <main>
+        <h1>ZeroJavascript</h1>
+        <p class="intro">
+            JavaScript is blocked on every site by default. Sites below are allowed to run scripts.
+            Subdomains are included automatically.
+        </p>
+
+        <section class="add">
+            <form id="add-form">
+                <input type="text" id="add-input" placeholder="example.com" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" inputmode="url" enterkeyhint="done">
+                <button type="submit">Add</button>
+            </form>
+            <p class="error" id="add-error"></p>
+        </section>
+
+        <section class="list">
+            <div class="list-header">
+                <span class="col-host">Site</span>
+                <span class="col-fp">First-party only</span>
+                <span class="col-action"></span>
+            </div>
+            <ul id="host-list"></ul>
+            <p class="empty" id="empty" hidden>No sites allowlisted yet.</p>
+        </section>
+
+        <section class="io">
+            <button id="export-btn">Export JSON</button>
+            <button id="import-btn">Import JSON</button>
+            <button id="clear-btn" class="danger">Clear all</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </section>
+    </main>
+</body>
+</html>

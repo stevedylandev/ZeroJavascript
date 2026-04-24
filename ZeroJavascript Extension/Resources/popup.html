@@ -2,10 +2,25 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="popup.css">
     <script type="module" src="popup.js"></script>
 </head>
 <body>
-    <strong>Hello World!</strong>
+    <section id="site-section">
+        <div class="host" id="host">—</div>
+        <label class="row">
+            <span>Allow JavaScript</span>
+            <input type="checkbox" id="allow-toggle">
+        </label>
+        <label class="row sub" id="fp-row" hidden>
+            <span>First-party scripts only</span>
+            <input type="checkbox" id="fp-toggle">
+        </label>
+        <p class="hint" id="hint"></p>
+    </section>
+    <footer>
+        <button id="options-btn">Manage allowlist</button>
+    </footer>
 </body>
 </html>
